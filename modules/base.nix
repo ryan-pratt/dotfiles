@@ -88,6 +88,7 @@
       tmux
       tree-sitter
       unp
+      usbutils
       vim
       wget
       yubikey-manager

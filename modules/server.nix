@@ -10,12 +10,22 @@
     shell = pkgs.zsh;
     extraGroups = [
       "docker"
+      "plugdev"
       "wheel"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIhU+bHZeTW/DgyjgwCIrukQ/PcwtCnLmwG2KgCGwqF6 ryan.pratt@live.com"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFpcJXb4u6QJ9+cT3C3FQ3AwHSX+T/Xt8c5RKG20H2n ipad@termix"
     ];
+  };
+
+  users.groups.plugdev = {};
+  users.groups.readsb = {};
+
+  users.users.readsb = {
+    isSystemUser = true;
+    group = "readsb";
+    extraGroups = [ "plugdev" ];
   };
 
   services.openssh = {
@@ -104,6 +114,41 @@
     wants = [ "zfs-mount.service" ];
   };
 
+
+  systemd.services.readsb = {
+    description = "ADS-B receiver";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+
+    serviceConfig = {
+      User = "readsb";
+      Group = "readsb";
+      SupplementaryGroups = [ "plugdev" ];
+
+      RuntimeDirectory = "readsb";
+      Restart = "on-failure";
+      RestartSec = "5s";
+
+      EnvironmentFile = "/var/lib/readsb/receiver.env";
+      ExecStart = ''
+        ${pkgs.readsb}/bin/readsb \
+          --device-type rtlsdr \
+          --device 0 \
+          --gain auto \
+          --net \
+          --write-json /run/readsb \
+          --write-json-every 1 \
+          --lat ''${RECEIVER_LAT} \
+          --lon ''${RECEIVER_LON}
+      '';
+    };
+  };
+
+  services.tar1090 = {
+    enable = true;
+    sourceDir = "/run/readsb";
+  };
+
   programs.zsh.enable = true;
 
   programs.direnv = {
@@ -131,12 +176,15 @@
     opencode
     openssl
     parted
+    readsb
     ripgrep
+    rtl-sdr
     smartmontools
     starship
     tmux
     tree-sitter
     unp
+    usbutils
     vim
     wget
     zfs

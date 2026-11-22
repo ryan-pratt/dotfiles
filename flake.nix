@@ -16,6 +16,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia.url = "github:noctalia-dev/noctalia-shell";
+    tar1090 = {
+      url = "github:ryan-pratt/tar1090-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     xremap-flake.url = "github:xremap/nix-flake";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -88,6 +92,7 @@
         modules = [
           ./hosts/mesocyclone
           inputs.disko.nixosModules.disko
+          inputs.tar1090.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager = {

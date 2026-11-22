@@ -51,6 +51,22 @@
         "type": "github"
       }
     },
+    "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -213,6 +229,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
+        "tar1090": "tar1090",
         "xremap-flake": "xremap-flake",
         "zen-browser": "zen-browser"
       }
@@ -229,6 +246,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tar1090": {
+      "inputs": {
+        "flake-compat": "flake-compat_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795381571,
+        "narHash": "sha256-xZ5hiJePsvSc9zoULIWR0fLqIQ81x47IxYTbZnQUXtY=",
+        "owner": "ryan-pratt",
+        "repo": "tar1090-flake",
+        "rev": "fc791a32fbe205e3928a1f2d0e64e9eea3d8ac57",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryan-pratt",
+        "repo": "tar1090-flake",
         "type": "github"
       }
     },

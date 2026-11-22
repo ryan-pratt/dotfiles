@@ -12,6 +12,8 @@
   networking.hostName = "mesocyclone";
   networking.hostId = "83b328be";
 
+  hardware.rtl-sdr.enable = true;
+
   boot.loader.systemd-boot = {
     enable = true;
     extraInstallCommands = ''
