@@ -149,6 +149,22 @@
     sourceDir = "/run/readsb";
   };
 
+  services.home-assistant = {
+    enable = true;
+    extraComponents = [
+      "ambient_station"
+      "analytics"
+      "hue"
+      "isal"
+      "nws"
+      "zha"
+    ];
+    config = {
+      homeassistant.time_zone = config.time.timeZone;
+      default_config = {};
+    };
+  };
+
   programs.zsh.enable = true;
 
   programs.direnv = {
