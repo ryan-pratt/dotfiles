@@ -158,10 +158,19 @@
       "isal"
       "nws"
       "zha"
+      "zwave_js"
     ];
     config = {
       homeassistant.time_zone = config.time.timeZone;
       default_config = {};
+    };
+  };
+
+  services.zwave-js-ui = {
+    enable = true;
+    serialPort = "/dev/null";
+    settings = {
+      HOST = "::";
     };
   };
 
