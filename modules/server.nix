@@ -160,6 +160,9 @@
       "zha"
       "zwave_js"
     ];
+    customComponents = [
+      (pkgs.callPackage ../pkgs/ha-ambient-local.nix { })
+    ];
     config = {
       homeassistant.time_zone = config.time.timeZone;
       default_config = {};
