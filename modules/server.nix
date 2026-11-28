@@ -159,6 +159,11 @@
       "nws"
       "zha"
       "zwave_js"
+
+      # needed for onboarding?
+      "met"
+      "google_translate"
+      "radio_browser"
     ];
     customComponents = [
       (pkgs.callPackage ../pkgs/ha-ambient-local.nix { })
