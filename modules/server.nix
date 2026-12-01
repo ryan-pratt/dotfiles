@@ -48,6 +48,7 @@
       extraInputRules = ''
         ip saddr 10.1.2.0/24 accept
         ip6 saddr fc00::/7 accept
+        ip saddr 10.1.4.35 tcp dport 7080 accept
       '';
     };
   };
