@@ -69,6 +69,7 @@
       delta
       dig
       eza
+      ffmpeg
       fzf
       gcc
       gh
