@@ -11,6 +11,7 @@ start = [
 center = []
 end = [
     "tray",
+    "tailnet",
     "cpu",
     "ram",
     "network",
@@ -89,6 +90,9 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[plugins]
+enabled = [ "rylos/tailnet" ]
+
 [shell]
 button_borders = false
 card_borders = false
@@ -119,6 +123,9 @@ enabled = false
 
 [widget.control-center]
 glyph = "settings"
+
+[widget.tailnet]
+type = "rylos/tailnet:bar"
 
 [widget.tray]
 enabled = false

@@ -21,7 +21,7 @@ dotfiles/
 ├── modules/                           # Reusable system modules
 │   ├── base.nix
 │   ├── desktop.nix                    # Desktop environment (Hyprland, Noctalia)
-│   └── server.nix                     # Headless server (NAS, ZFS, tailscale)
+│   └── server.nix                     # Headless server
 ├── home/                              # Home-Manager configs
 │   ├── base.nix
 │   ├── desktop.nix

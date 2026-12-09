@@ -7,6 +7,7 @@
     ./hardware-configuration.nix
     ./disko.nix
     ../../modules/server.nix
+    ../../modules/tailscale.nix
   ];
 
   networking.hostName = "mesocyclone";

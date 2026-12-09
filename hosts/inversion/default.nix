@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../../modules/base.nix
     ../../modules/desktop.nix
+    ../../modules/tailscale.nix
   ];
 
   networking.hostName = "inversion";

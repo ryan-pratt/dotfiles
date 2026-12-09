@@ -83,11 +83,6 @@
     storageDriver = "btrfs";
   };
 
-  services.tailscale = {
-    enable = true;
-    openFirewall = true;
-  };
-
   services.samba = {
     enable = true;
     settings = {
